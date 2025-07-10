@@ -1,0 +1,37 @@
+services:
+  api:
+    image: python:3.10-slim
+    container_name: api
+    working_dir: /app
+    volumes:
+      - ./api:/app
+    ports:
+      - "5000:5000"
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && python app.py"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  attacker:
+    image: python:3.10-slim
+    container_name: attacker
+    working_dir: /app
+    volumes:
+      - ./attacker:/app
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && sleep 10 && python attacker.py"
+  attacker2:
+    image: python:3.10-slim
+    container_name: attacker2
+    working_dir: /app
+    volumes:
+      - ./attacker:/app
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && sleep 10 && python attacker.py"
+  attacker3:
+    image: python:3.10-slim
+    container_name: attacker3
+    working_dir: /app
+    volumes:
+      - ./attacker:/app
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && sleep 10 && python attacker.py"
