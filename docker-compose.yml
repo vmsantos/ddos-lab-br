@@ -16,8 +16,12 @@ services:
     working_dir: /app
     volumes:
       - ./attacker:/app
+    environment:
+      - TARGET_ENDPOINT=${TARGET_ENDPOINT:-/api/v1/data}
+      - ATTACK_DURATION=${ATTACK_DURATION:-120}
+      - THREADS=${THREADS:-200}
     command: >
       sh -c "pip install --no-cache-dir -r requirements.txt &&
-      python attacker.py"  # Agora executa direto o ataque
+      python attacker.py --endpoint $$TARGET_ENDPOINT --duration $$ATTACK_DURATION --threads $$THREADS"
     depends_on:
       - api
