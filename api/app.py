@@ -1,65 +1,66 @@
 from flask import Flask, jsonify
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-import logging
 import time
 import hashlib
+import logging
 import os
 
 app = Flask(__name__)
 limiter = Limiter(key_func=get_remote_address, storage_uri="memory://")
 
-# Configure logging
+# Configuração mínima de logs
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Variável de saúde
+health_status = "OK"
+app_start_time = time.time()
+
 @app.route('/')
 def home():
-    return "API DDoS Simulator - /api/v1/data | /api/v2/data | /metrics | /health | /status"
+    return "API DDoS Simulator"
 
 @app.route('/health')
 def health():
-    return "OK", 200
+    # Sempre retorna OK após 5 segundos de inicialização
+    if time.time() - app_start_time > 5:
+        return "OK", 200
+    return "STARTING", 200
 
 @app.route('/status')
 def status():
-    return "ONLINE", 200  # Simplified status check
+    try:
+        # Verificação de desempenho
+        start_time = time.time()
+        hashlib.sha256(b"status_check").hexdigest()
+        latency = time.time() - start_time
+        
+        if latency > 0.5:
+            return "DEGRADED", 200
+        return "ONLINE", 200
+    except Exception as e:
+        return f"ERROR: {str(e)}", 500
 
 @app.route('/api/v1/data')
 def vulnerable():
+    # Processamento leve
     start_time = time.time()
-    
-    # Heavy processing to consume CPU
-    for _ in range(10000):
-        hashlib.sha256(b"heavy_computation").hexdigest()
-    
-    # Simulate database access
-    time.sleep(0.01)
-    
-    logger.info(f"Request processed in {time.time()-start_time:.4f}s")
+    for _ in range(50):
+        hashlib.sha256(b"light_compute").hexdigest()
+    latency = time.time() - start_time
     return jsonify({
         "status": "success",
-        "message": "Vulnerable endpoint accessed",
-        "processing_time": time.time()-start_time
+        "processing_time": latency
     })
 
 @app.route('/api/v2/data')
-@limiter.limit("5 per minute")
+@limiter.limit("10 per minute")  # Rate limiting readicionado
 def protected():
     return jsonify({
         "status": "success",
-        "message": "Protected endpoint accessed"
-    })
-
-@app.route('/metrics')
-def metrics():
-    return jsonify({
-        "status": "running",
-        "endpoints": {
-            "/api/v1/data": "unprotected",
-            "/api/v2/data": "rate-limited"
-        }
-    })
+        "message": "Protected endpoint"
+    }), 200
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, threaded=True)
