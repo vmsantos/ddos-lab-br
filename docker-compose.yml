@@ -7,7 +7,7 @@ services:
       - ./api:/app
     ports:
       - "5000:5000"
-    command: sh -c "pip install --no-cache-dir -r requirements.txt && python app.py"
+    command: sh -c "apt update && apt install -y net-tools iproute2 && pip install --no-cache-dir -r requirements.txt && python app.py"
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:5000/health || exit 1"]
       interval: 5s
@@ -16,22 +16,11 @@ services:
 
   attacker:
     image: python:3.10-slim
-    container_name: attacker
     working_dir: /app
     volumes:
       - ./attacker:/app
-    command: sh -c "pip install --no-cache-dir -r requirements.txt && sleep 10 && python attacker.py"
-  attacker2:
-    image: python:3.10-slim
-    container_name: attacker2
-    working_dir: /app
-    volumes:
-      - ./attacker:/app
-    command: sh -c "pip install --no-cache-dir -r requirements.txt && sleep 10 && python attacker.py"
-  attacker3:
-    image: python:3.10-slim
-    container_name: attacker3
-    working_dir: /app
-    volumes:
-      - ./attacker:/app
-    command: sh -c "pip install --no-cache-dir -r requirements.txt && sleep 10 && python attacker.py"
+    environment:
+      - TARGET_URL=http://api:5000
+    command: sh -c "apt update && apt install -y net-tools iproute2 && pip install --no-cache-dir -r requirements.txt && sleep 10 && python attacker.py"
+    depends_on:
+      - api

@@ -1,18 +1,14 @@
 #!/bin/bash
 
-# Configuração
 API_URL="http://localhost:5000"
 ATTACK_DURATION=120
 
-# Parar containers existentes
 docker compose down >/dev/null 2>&1
 
-# Iniciar containers
-echo "Iniciando containers..."
-docker compose up -d
+echo "Starting containers..."
+docker compose up -d --scale attacker=5
 
-# Aguardar API iniciar
-echo -n "Aguardando API iniciar..."
+echo -n "Waiting for API..."
 while true; do
     if curl -s "$API_URL/health" >/dev/null; then
         break
@@ -22,72 +18,69 @@ while true; do
 done
 echo " OK"
 
-# Testar endpoints
-echo -e "\n=== TESTES INICIAIS ==="
-echo "Endpoint raiz:"
+echo -e "\n=== INITIAL TESTS ==="
+echo "Root endpoint:"
 curl -s "$API_URL"
-echo -e "\n\nEndpoint vulnerável:"
+echo -e "\n\nVulnerable endpoint:"
 curl -s "$API_URL/api/v1/data" | jq
-echo -e "\nEndpoint protegido (5/min):"
+echo -e "\nProtected endpoint (5/min):"
 for i in {1..6}; do
-    echo -n "Requisição $i: "
+    echo -n "Request $i: "
     curl -s -w "HTTP %{http_code}\n" "$API_URL/api/v2/data" -o /dev/null
     sleep 1
 done
 echo -n "Status API: "
 curl -s -w "HTTP %{http_code}\n" "$API_URL/status" -o /dev/null
 
-# Iniciar ataque
-echo -e "\n=== 🚀 INICIANDO ATAQUE ==="
-echo "Ataque em andamento por $ATTACK_DURATION segundos..."
+echo -e "\n=== STARTING ATTACK ==="
+echo "Attack running for $ATTACK_DURATION seconds..."
 
-# Monitoramento
-echo -e "\n=== 📊 MONITORAMENTO ==="
-echo "Tempo | Conexões | Memória API | CPU API | Latência | Status"
+echo -e "\n=== MONITORING ==="
+printf "%-8s | %-8s | %-12s | %-8s | %-8s | %-8s | %-8s | %-8s\n" \
+    "Time" "Conn" "Memory" "CPU" "Latency" "Status" "ReqCount" "Errors"
+
 start_time=$(date +%s)
 for i in $(seq 1 $ATTACK_DURATION); do
-    # Obter métricas
-    connections=$(docker exec api sh -c "netstat -an | grep ':5000' | grep ESTABLISHED | wc -l" 2>/dev/null || echo "0")
+    connections=$(docker exec api sh -c "ss -ant | grep 'ESTAB' | grep ':5000' | wc -l" 2>/dev/null || echo "0")
     api_stats=$(docker stats api --no-stream --format "{{.MemUsage}}|{{.CPUPerc}}" 2>/dev/null || echo "N/A|N/A")
     
-    # Medir latência
     start_measure=$(date +%s.%N)
     curl -s -o /dev/null "$API_URL/api/v1/data"
     latency=$(echo "$(date +%s.%N) - $start_measure" | bc | awk '{printf "%.2f", $0}')
     
-    # Verificar status
     status_code=$(curl -s -o /dev/null -w "%{http_code}" "$API_URL/status")
     status=$([ "$status_code" == "200" ] && echo "ONLINE" || echo "OFFLINE")
     
-    # Formatar tempo
+    request_count=$(docker logs api 2>&1 | grep "Request processada" | wc -l)
+    error_count=$(docker logs api 2>&1 | grep -i "error\|exception\|timeout" | wc -l)
+    
     elapsed_sec=$(( $(date +%s) - start_time ))
     min=$(( elapsed_sec / 60 ))
     sec=$(( elapsed_sec % 60 ))
     
-    printf "%02d:%02d | %6d | %12s | %6s | %5ss | %7s\n" \
+    printf "%02d:%02d | %8s | %12s | %8s | %8s | %8s | %8s | %8s\n" \
         $min $sec \
         "$connections" \
-        "$(echo "$api_stats" | cut -d '|' -f 1)" \
+        "$(echo "$api_stats" | cut -d '|' -f 1 | awk '{print $1}')" \
         "$(echo "$api_stats" | cut -d '|' -f 2)" \
         "$latency" \
-        "$status"
+        "$status" \
+        "$request_count" \
+        "$error_count"
     
     sleep 1
 done
 
-# Resultados finais
-echo -e "\n=== 📈 RESULTADOS ==="
-echo "Testando endpoints após ataque:"
-echo -n "Endpoint vulnerável: "
+echo -e "\n=== RESULTS ==="
+echo "Testing endpoints after attack:"
+echo -n "Vulnerable endpoint: "
 curl -s -w "HTTP %{http_code}\n" "$API_URL/api/v1/data" -o /dev/null
-echo -n "Endpoint protegido: "
+echo -n "Protected endpoint: "
 curl -s -w "HTTP %{http_code}\n" "$API_URL/api/v2/data" -o /dev/null
 echo -n "Status API: "
 curl -s -w "HTTP %{http_code}\n" "$API_URL/status" -o /dev/null
 
-# Coletar logs do ataque
-echo -e "\nLogs do atacante:"
-docker logs attacker | tail -n 20
+echo -e "\nAttack logs:"
+docker compose logs --tail=50 attacker
 
-# Parar containers
 docker compose down

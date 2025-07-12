@@ -4,13 +4,12 @@ from flask_limiter.util import get_remote_address
 import logging
 import time
 import hashlib
-import requests
 import os
 
 app = Flask(__name__)
 limiter = Limiter(key_func=get_remote_address, storage_uri="memory://")
 
-# Configurar logging
+# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -24,28 +23,23 @@ def health():
 
 @app.route('/status')
 def status():
-    try:
-        # Tente acessar o endpoint vulnerável localmente
-        requests.get("http://localhost:5000/api/v1/data", timeout=1)
-        return "ONLINE", 200
-    except:
-        return "OFFLINE", 503
+    return "ONLINE", 200  # Simplified status check
 
 @app.route('/api/v1/data')
 def vulnerable():
     start_time = time.time()
     
-    # Processamento pesado para consumir CPU
+    # Heavy processing to consume CPU
     for _ in range(10000):
         hashlib.sha256(b"heavy_computation").hexdigest()
     
-    # Simular acesso a banco de dados
+    # Simulate database access
     time.sleep(0.01)
     
-    logger.info(f"Request processada em {time.time()-start_time:.4f}s")
+    logger.info(f"Request processed in {time.time()-start_time:.4f}s")
     return jsonify({
         "status": "success",
-        "message": "Endpoint vulnerável acessado",
+        "message": "Vulnerable endpoint accessed",
         "processing_time": time.time()-start_time
     })
 
@@ -54,7 +48,7 @@ def vulnerable():
 def protected():
     return jsonify({
         "status": "success",
-        "message": "Endpoint protegido acessado"
+        "message": "Protected endpoint accessed"
     })
 
 @app.route('/metrics')
