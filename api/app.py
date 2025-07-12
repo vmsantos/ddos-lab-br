@@ -55,7 +55,7 @@ def vulnerable():
     })
 
 @app.route('/api/v2/data')
-@limiter.limit("10 per minute")  # Rate limiting readicionado
+@limiter.limit("5 per minute per ip")  # Rate limiting readicionado
 def protected():
     return jsonify({
         "status": "success",
