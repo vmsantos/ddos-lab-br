@@ -5,7 +5,7 @@ import logging
 import datetime
 
 # Configuração
-API_URL = "http://localhost:5000"
+API_URL = "http://localhost:80"
 LOG_FILE = "attack_monitor.log"
 INTERVAL = 2  # segundos
 
@@ -32,26 +32,34 @@ def test_endpoint(endpoint):
 def main():
     logger.info("Iniciando monitoramento. Pressione Ctrl+C para parar.")
     
+    endpoints = [
+        "/health",
+        "/status",
+        "/api/v1/data",
+        "/api/v2/data"
+    ]
+    
     try:
         while True:
             # Coletar métricas do sistema
             cpu = psutil.cpu_percent()
             mem = psutil.virtual_memory().percent
             
-            # Testar endpoints
-            health_status, health_latency = test_endpoint("/health")
-            status_code, status_latency = test_endpoint("/status")
-            v1_status, v1_latency = test_endpoint("/api/v1/data")
-            v2_status, v2_latency = test_endpoint("/api/v2/data")
+            results = []
+            for endpoint in endpoints:
+                # Add 0.5s delay between endpoint checks
+                time.sleep(0.5)
+                status_code, latency = test_endpoint(endpoint)
+                results.append((status_code, latency))
             
             # Log
             logger.info(
                 f"CPU: {cpu:.1f}% | "
                 f"MEM: {mem:.1f}% | "
-                f"Health: {health_status} ({health_latency:.3f}s) | "
-                f"Status: {status_code} ({status_latency:.3f}s) | "
-                f"V1: {v1_status} ({v1_latency:.3f}s) | "
-                f"V2: {v2_status} ({v2_latency:.3f}s)"
+                f"Health: {results[0][0]} ({results[0][1]:.3f}s) | "
+                f"Status: {results[1][0]} ({results[1][1]:.3f}s) | "
+                f"V1: {results[2][0]} ({results[2][1]:.3f}s) | "
+                f"V2: {results[3][0]} ({results[3][1]:.3f}s)"
             )
             
             time.sleep(INTERVAL)

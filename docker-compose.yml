@@ -1,15 +1,44 @@
+version: '3.8'
+
 services:
+  nginx:
+    image: nginx:1.25.3-alpine-slim
+    container_name: nginx
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    ports:
+      - "80:80"
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - ddos-net
+
   api:
     image: python:3.10-slim
     container_name: api
     working_dir: /app
     volumes:
       - ./api:/app
-    ports:
-      - "5000:5000"
     command: >
       sh -c "pip install --no-cache-dir -r requirements.txt &&
       python app.py"
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:5000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
+    networks:
+      - ddos-net
 
   attacker:
     image: python:3.10-slim
@@ -24,4 +53,11 @@ services:
       sh -c "pip install --no-cache-dir -r requirements.txt &&
       python attacker.py --endpoint $$TARGET_ENDPOINT --duration $$ATTACK_DURATION --threads $$THREADS"
     depends_on:
-      - api
+      nginx:
+        condition: service_started
+    networks:
+      - ddos-net
+
+networks:
+  ddos-net:
+    driver: bridge
