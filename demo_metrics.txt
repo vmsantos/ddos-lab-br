@@ -1,0 +1,49 @@
+# HELP ddos_cpu_percent Percentual de uso da CPU
+# TYPE ddos_cpu_percent gauge
+ddos_cpu_percent 0.9 1752445353585
+# HELP ddos_memory_percent Percentual de uso da memória
+# TYPE ddos_memory_percent gauge
+ddos_memory_percent 39.6 1752445353585
+# HELP ddos_active_connections Número de conexões ativas
+# TYPE ddos_active_connections gauge
+ddos_active_connections 18 1752445353585
+# HELP ddos_network_bytes_total Total de bytes de rede
+# TYPE ddos_network_bytes_total counter
+ddos_network_bytes_total{direction="sent"} 377763642 1752445353585
+ddos_network_bytes_total{direction="received"} 750634837 1752445353585
+# HELP ddos_endpoint_response_time Tempo de resposta do endpoint em ms
+# TYPE ddos_endpoint_response_time gauge
+ddos_endpoint_response_time{endpoint="/health"} 6.80232048034668 1752445353585
+# HELP ddos_endpoint_status_code Código de status do endpoint
+# TYPE ddos_endpoint_status_code gauge
+ddos_endpoint_status_code{endpoint="/health"} 200 1752445353585
+# HELP ddos_endpoint_available Disponibilidade do endpoint (1=disponível, 0=indisponível)
+# TYPE ddos_endpoint_available gauge
+ddos_endpoint_available{endpoint="/health"} 1 1752445353585
+# HELP ddos_endpoint_response_time Tempo de resposta do endpoint em ms
+# TYPE ddos_endpoint_response_time gauge
+ddos_endpoint_response_time{endpoint="/api/v1/data"} 3.2205581665039062 1752445353585
+# HELP ddos_endpoint_status_code Código de status do endpoint
+# TYPE ddos_endpoint_status_code gauge
+ddos_endpoint_status_code{endpoint="/api/v1/data"} 200 1752445353585
+# HELP ddos_endpoint_available Disponibilidade do endpoint (1=disponível, 0=indisponível)
+# TYPE ddos_endpoint_available gauge
+ddos_endpoint_available{endpoint="/api/v1/data"} 1 1752445353585
+# HELP ddos_endpoint_response_time Tempo de resposta do endpoint em ms
+# TYPE ddos_endpoint_response_time gauge
+ddos_endpoint_response_time{endpoint="/api/v2/data"} 58.19988250732422 1752445353585
+# HELP ddos_endpoint_status_code Código de status do endpoint
+# TYPE ddos_endpoint_status_code gauge
+ddos_endpoint_status_code{endpoint="/api/v2/data"} 200 1752445353585
+# HELP ddos_endpoint_available Disponibilidade do endpoint (1=disponível, 0=indisponível)
+# TYPE ddos_endpoint_available gauge
+ddos_endpoint_available{endpoint="/api/v2/data"} 1 1752445353585
+# HELP ddos_endpoint_response_time Tempo de resposta do endpoint em ms
+# TYPE ddos_endpoint_response_time gauge
+ddos_endpoint_response_time{endpoint="/metrics"} 2.9859542846679688 1752445353585
+# HELP ddos_endpoint_status_code Código de status do endpoint
+# TYPE ddos_endpoint_status_code gauge
+ddos_endpoint_status_code{endpoint="/metrics"} 200 1752445353585
+# HELP ddos_endpoint_available Disponibilidade do endpoint (1=disponível, 0=indisponível)
+# TYPE ddos_endpoint_available gauge
+ddos_endpoint_available{endpoint="/metrics"} 1 1752445353585
