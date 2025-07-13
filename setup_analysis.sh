@@ -21,7 +21,7 @@ if [ -d "$VENV_DIR" ]; then
     rm -rf "$VENV_DIR"
 fi
 
-echo "Creating virtual environment..."
+echo "Criando ambiente virtual..."
 /bin/python3 -m venv "$VENV_DIR"
 
 # Activate and install packages
@@ -30,7 +30,7 @@ source "$VENV_DIR/bin/activate"
 pip install --upgrade pip
 pip install -r analysis_requirements.txt
 
-echo "Analysis environment setup complete!"
+echo "Configuração do ambiente de análise concluída!"
 echo ""
 echo "📋 Usage:"
 echo "   1. Activate environment: source analysis_env/bin/activate"

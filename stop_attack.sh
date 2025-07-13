@@ -7,4 +7,4 @@ docker compose rm -f attacker
 # Matar todos os processos python remanescentes
 pkill -f "python attacker.py"
 
-echo "All attacks have been terminated"
+echo "Todos os ataques foram finalizados"

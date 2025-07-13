@@ -93,20 +93,20 @@ class AsyncDDosAttacker:
     
     async def run_attack(self):
         """Run the async attack"""
-        logger.info(f"Starting async DDoS attack on {self.target_url}")
-        logger.info(f"Concurrency: {self.concurrency} | Duration: {self.duration}s")
+        logger.info(f"Iniciando ataque DDoS assíncrono em {self.target_url}")
+        logger.info(f"Concorrência: {self.concurrency} | Duração: {self.duration}s")
         
         start_time = time.time()
         await self.attack_worker()
         elapsed = time.time() - start_time
         
-        logger.info("Attack Statistics:")
-        logger.info(f"  Duration: {elapsed:.2f}s")
-        logger.info(f"  Requests sent: {self.stats['requests_sent']}")
-        logger.info(f"  Responses received: {self.stats['responses_received']}")
-        logger.info(f"  Errors: {self.stats['errors']}")
+        logger.info("Estatísticas do Ataque:")
+        logger.info(f"  Duração: {elapsed:.2f}s")
+        logger.info(f"  Requisições enviadas: {self.stats['requests_sent']}")
+        logger.info(f"  Respostas recebidas: {self.stats['responses_received']}")
+        logger.info(f"  Erros: {self.stats['errors']}")
         logger.info(f"  RPS: {self.stats['requests_sent']/elapsed:.2f}")
-        logger.info(f"  Status codes: {json.dumps(self.stats['status_codes'], indent=2)}")
+        logger.info(f"  Códigos de status: {json.dumps(self.stats['status_codes'], indent=2)}")
 
 if __name__ == "__main__":
     # Read parameters from environment variables or use defaults

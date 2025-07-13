@@ -10,7 +10,7 @@ try:
     import seaborn as sns
     ANALYSIS_AVAILABLE = True
 except ImportError as e:
-    print("Analysis dependencies not available.")
+    print("Dependências de análise não disponíveis.")
     print("Install with: pip3 install -r analysis_requirements.txt")
     print("Or use the simple analyzer: python3 simple_analyze.py --latest")
     print(f"Missing: {e}")
@@ -108,10 +108,10 @@ def analyze_attack_data(csv_file):
     base_name = os.path.splitext(os.path.basename(csv_file))[0]
     output_file = f'analysis_{base_name}.png'
     plt.savefig(output_file, dpi=300, bbox_inches='tight')
-    print(f"Analysis saved to: {output_file}")
+    print(f"Análise salva em: {output_file}")
     
     # Generate summary statistics
-    print("\nSummary Statistics:")
+    print("\nEstatísticas Resumidas:")
     print("=" * 50)
     
     # System performance
@@ -205,7 +205,7 @@ def main():
         return
     
     for file in files:
-        print(f"\nAnalyzing: {file}")
+        print(f"\nAnalisando: {file}")
         try:
             analyze_attack_data(file)
         except Exception as e:
