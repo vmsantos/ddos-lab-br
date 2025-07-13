@@ -49,10 +49,15 @@ services:
       - TARGET_ENDPOINT=${TARGET_ENDPOINT:-/api/v1/data}
       - ATTACK_DURATION=${ATTACK_DURATION:-120}
       - THREADS=${THREADS:-200}
+      - ATTACK_PATTERN=${ATTACK_PATTERN:-flood}
       - ATTACKER_SCRIPT=${ATTACKER_SCRIPT:-attacker.py}
     command: >
       sh -c "pip install --no-cache-dir -r requirements.txt &&
-      python $$ATTACKER_SCRIPT --host $$TARGET_HOST --port $$TARGET_PORT --endpoint $$TARGET_ENDPOINT --duration $$ATTACK_DURATION --threads $$THREADS"
+      if [ \"$$ATTACKER_SCRIPT\" = \"pattern_attacker.py\" ]; then
+        python $$ATTACKER_SCRIPT --host $$TARGET_HOST --port $$TARGET_PORT --endpoint $$TARGET_ENDPOINT --duration $$ATTACK_DURATION --threads $$THREADS --pattern $$ATTACK_PATTERN;
+      else
+        python $$ATTACKER_SCRIPT --host $$TARGET_HOST --port $$TARGET_PORT --endpoint $$TARGET_ENDPOINT --duration $$ATTACK_DURATION --threads $$THREADS;
+      fi"
     depends_on:
       nginx:
         condition: service_started
