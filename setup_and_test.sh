@@ -5,7 +5,7 @@
 
 set -e  # Exit on any error
 
-echo "🚀 DDoS Simulator - Setup and Test"
+echo "DDoS Simulator - Setup and Test"
 echo "=================================="
 
 # Function to check if command exists
@@ -14,7 +14,7 @@ command_exists() {
 }
 
 # Check prerequisites
-echo "🔍 Checking prerequisites..."
+echo "Checking prerequisites..."
 if ! command_exists docker; then
     echo "❌ Docker is required but not installed"
     exit 1
@@ -30,21 +30,21 @@ if ! command_exists python3; then
     exit 1
 fi
 
-echo "✅ Prerequisites check passed"
+echo "Prerequisites check passed"
 
 # Clean up any existing containers
 echo "🧹 Cleaning up existing containers..."
 docker-compose down --remove-orphans 2>/dev/null || true
 
 # Build and start infrastructure
-echo "🏗️  Building and starting infrastructure..."
+echo "Building and starting infrastructure..."
 docker-compose up -d --build nginx api
 
 # Wait for services to be healthy
 echo "⏳ Waiting for services to be ready..."
 for i in {1..30}; do
     if curl -sf http://localhost/health >/dev/null 2>&1; then
-        echo "✅ Services are ready!"
+        echo "Services are ready!"
         break
     fi
     echo "   Waiting... ($i/30)"
@@ -76,12 +76,12 @@ if ! python3 -c "import psutil" 2>/dev/null; then
 fi
 
 # Start monitoring in background
-echo "📊 Starting monitoring..."
+echo "Starting monitoring..."
 python3 monitor.py &
 MONITOR_PID=$!
 
 # Optional: Install analysis dependencies
-read -p "📈 Setup advanced analysis environment with charts? [y/N]: " -n 1 -r
+read -p "Setup advanced analysis environment with charts? [y/N]: " -n 1 -r
 echo ""
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo "� Setting up analysis environment..."
@@ -92,7 +92,7 @@ else
 fi
 
 # Run a short test attack
-echo "⚔️  Running test attack (30 seconds)..."
+echo "Running test attack (30 seconds)..."
 echo "Target: Vulnerable endpoint (/api/v1/data)"
 ./start_attack.sh /api/v1/data 30 50 2
 
@@ -109,7 +109,7 @@ echo "🏁 Final status check..."
 curl -s http://localhost/metrics | python3 -m json.tool || echo "Metrics endpoint not available"
 
 echo ""
-echo "✅ Setup and test completed!"
+echo "Setup and test completed!"
 echo ""
 echo "📋 Next steps:"
 echo "   1. Run attacks: ./start_attack.sh <target> <duration> <threads> <containers> [type]"
@@ -122,7 +122,7 @@ echo "   5. Simple analysis: python3 simple_analyze.py --latest"
 echo "   6. Advanced analysis: source analysis_env/bin/activate && python3 analyze_attack.py --latest"
 echo "   7. Setup analysis environment: ./setup_analysis.sh"
 echo ""
-echo "🎯 Available targets:"
+echo "Available targets:"
 echo "   - vulnerable (v1): API vulnerável - ataque direto na aplicação Flask"
 echo "   - protected (v2): API protegida - ataque via Nginx com rate limiting"
 echo "   - /health (health check)"

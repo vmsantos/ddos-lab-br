@@ -1,30 +1,30 @@
 # DDoS Simulation Project - Improvements Guide
 
-## 🎯 **Overall Project Improvements**
+## **Overall Project Improvements**
 
 ### **1. Enhanced API Application**
-- ✅ **Added comprehensive metrics tracking** with endpoint statistics
-- ✅ **Improved error handling** with proper logging
-- ✅ **Added `/metrics` endpoint** for detailed monitoring
-- ✅ **Enhanced dependencies** including Prometheus client for metrics export
+- **Added comprehensive metrics tracking** with endpoint statistics
+- **Improved error handling** with proper logging
+- **Added `/metrics` endpoint** for detailed monitoring
+- **Enhanced dependencies** including Prometheus client for metrics export
 
 ### **2. Advanced Attack Capabilities**
-- ✅ **Async attacker** (`async_attacker.py`) for higher performance
-- ✅ **Better statistics** with detailed response tracking
-- ✅ **Improved error handling** and connection management
-- ✅ **Configurable concurrency** levels
+- **Async attacker** (`async_attacker.py`) for higher performance
+- **Better statistics** with detailed response tracking
+- **Improved error handling** and connection management
+- **Configurable concurrency** levels
 
 ### **3. Enhanced Monitoring & Analysis**
-- ✅ **Enhanced monitoring script** with CSV data export
-- ✅ **Data analysis tool** with visualization capabilities
-- ✅ **Real-time metrics display** with better formatting
-- ✅ **Historical data tracking** for trend analysis
+- **Enhanced monitoring script** with CSV data export
+- **Data analysis tool** with visualization capabilities
+- **Real-time metrics display** with better formatting
+- **Historical data tracking** for trend analysis
 
 ### **4. Improved DevOps & Automation**
-- ✅ **Setup and test script** for easy project initialization
-- ✅ **Automated dependency management**
-- ✅ **Health checks and validation**
-- ✅ **Better error handling and cleanup**
+- **Setup and test script** for easy project initialization
+- **Automated dependency management**
+- **Health checks and validation**
+- **Better error handling and cleanup**
 
 ## 🔧 **Technical Improvements**
 
@@ -52,7 +52,7 @@
 3. **Alerting**: Automated notifications on threshold breaches
 4. **Distributed Tracing**: Request flow tracking
 
-## 📊 **Advanced Features to Add**
+## **Advanced Features to Add**
 
 ### **1. Machine Learning Detection**
 ```python
@@ -98,7 +98,7 @@ class GeoAttacker:
         pass
 ```
 
-## 🚀 **Usage Examples**
+## **Usage Examples**
 
 ### **Basic Attack Simulation:**
 ```bash
@@ -128,7 +128,7 @@ for endpoint in "/api/v1/data" "/api/v2/data" "/status"; do
 done
 ```
 
-## 📈 **Metrics & KPIs to Track**
+## **Metrics & KPIs to Track**
 
 ### **System Performance:**
 - CPU utilization trends

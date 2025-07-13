@@ -25,37 +25,37 @@ case $TARGET in
         DESCRIPTION="API Protegida (via Nginx com rate limiting)"
         ;;
     *)
-        echo "❌ Alvo inválido. Use:"
-        echo "   vulnerable (ou v1) - Ataca API vulnerável diretamente"
-        echo "   protected (ou v2)  - Ataca API protegida via Nginx"
+        echo "ERROR: Invalid target. Use:"
+        echo "   vulnerable (or v1) - Attack vulnerable API directly"
+        echo "   protected (or v2)  - Attack protected API via Nginx"
         echo ""
-        echo "Exemplos:"
-        echo "   ./start_attack.sh vulnerable 60 100 5      # Ataque leve na API vulnerável"
-        echo "   ./start_attack.sh protected 120 200 10     # Ataque pesado na API protegida"
-        echo "   ./start_attack.sh v1 60 100 5 async        # Ataque assíncrono na API vulnerável"
+        echo "Examples:"
+        echo "   ./start_attack.sh vulnerable 60 100 5      # Light attack on vulnerable API"
+        echo "   ./start_attack.sh protected 120 200 10     # Heavy attack on protected API"
+        echo "   ./start_attack.sh v1 60 100 5 async        # Async attack on vulnerable API"
         exit 1
         ;;
 esac
 
-# Parar e remover containers existentes
-echo "🧹 Limpando containers existentes..."
+# Stop and remove existing containers
+echo "Cleaning up existing containers..."
 docker compose stop attacker 2>/dev/null
 docker compose rm -f attacker 2>/dev/null
 
 echo ""
-echo "🔥 Iniciando Ataque DDoS"
-echo "========================"
-echo "🎯 Alvo: $DESCRIPTION"
-echo "📍 URL: $TARGET_HOST:$TARGET_PORT$ENDPOINT"
-echo "⏱️  Duração: $DURATION segundos"
-echo "🧵 Threads por container: $THREADS"
-echo "📦 Containers: $INSTANCES"
-echo "⚡ Tipo: $ATTACKER_TYPE"
+echo "Starting DDoS Attack"
+echo "==================="
+echo "Target: $DESCRIPTION"
+echo "URL: $TARGET_HOST:$TARGET_PORT$ENDPOINT"
+echo "Duration: $DURATION seconds"
+echo "Threads per container: $THREADS"
+echo "Containers: $INSTANCES"
+echo "Type: $ATTACKER_TYPE"
 echo ""
 
 if [ "$ATTACKER_TYPE" = "async" ]; then
-    echo "🚀 Iniciando ataque assíncrono..."
-    # Para ataques assíncronos, usar o async_attacker.py
+    echo "Starting async attack..."
+    # For async attacks, use async_attacker.py
     TARGET_HOST="$TARGET_HOST" \
     TARGET_PORT="$TARGET_PORT" \
     TARGET_ENDPOINT="$ENDPOINT" \
@@ -64,8 +64,8 @@ if [ "$ATTACKER_TYPE" = "async" ]; then
     ATTACKER_SCRIPT="async_attacker.py" \
     docker compose up -d --scale attacker=$INSTANCES
 else
-    echo "🔄 Iniciando ataque síncrono..."
-    # Para ataques síncronos, usar o attacker.py padrão
+    echo "Starting sync attack..."
+    # For sync attacks, use standard attacker.py
     TARGET_HOST="$TARGET_HOST" \
     TARGET_PORT="$TARGET_PORT" \
     TARGET_ENDPOINT="$ENDPOINT" \
@@ -76,11 +76,11 @@ else
 fi
 
 echo ""
-echo "✅ Ataque iniciado com sucesso!"
+echo "Attack started successfully!"
 echo ""
-echo "📊 Monitoramento:"
-echo "   docker compose logs -f attacker    # Logs dos atacantes"
-echo "   python3 monitor.py                 # Monitor básico"
-echo "   ./enhanced_monitor.sh 5             # Monitor avançado (5 min)"
+echo "Monitoring:"
+echo "   docker compose logs -f attacker    # Attacker logs"
+echo "   python3 monitor.py                 # Basic monitor"
+echo "   ./enhanced_monitor.sh 5             # Advanced monitor (5 min)"
 echo ""
-echo "🛑 Para parar: ./stop_attack.sh"
+echo "To stop: ./stop_attack.sh"

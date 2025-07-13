@@ -40,8 +40,8 @@ class DDosAttacker:
             time.sleep(0.01)
 
     def attack(self):
-        logger.info(f"🔥 Iniciando ataque DDoS em {self.target_url}")
-        logger.info(f"Threads: {self.num_threads} | Duração: {self.duration}s")
+        logger.info(f"Starting DDoS attack on {self.target_url}")
+        logger.info(f"Threads: {self.num_threads} | Duration: {self.duration}s")
         
         # Start worker threads
         threads = []
@@ -62,7 +62,7 @@ class DDosAttacker:
         
         # Give threads time to exit
         time.sleep(2)
-        logger.info("✅ Ataque concluído")
+        logger.info("Attack completed")
 
 if __name__ == "__main__":
     # Read parameters from environment variables or use defaults

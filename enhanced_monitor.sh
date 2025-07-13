@@ -12,7 +12,7 @@ TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 # Create monitoring directory
 mkdir -p $LOG_DIR
 
-echo "🔍 Enhanced DDoS Attack Monitoring"
+echo "Enhanced DDoS Attack Monitoring"
 echo "Duration: $DURATION_MINUTES minutes"
 echo "Logs will be saved to: $LOG_DIR/"
 
@@ -98,4 +98,4 @@ while True:
 
 # Clean up
 kill $MONITOR_PID 2>/dev/null
-echo -e "\n📊 Monitoring complete. Data saved to $LOG_DIR/metrics_$TIMESTAMP.csv"
+echo -e "\nMonitoring complete. Data saved to $LOG_DIR/metrics_$TIMESTAMP.csv"

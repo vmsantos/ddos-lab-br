@@ -126,5 +126,5 @@ def metrics():
     return jsonify(system_metrics)
 
 if __name__ == '__main__':
-    logger.info("🚀 Starting Flask application on port 5000")
+    logger.info("Starting Flask application on port 5000")
     app.run(host='0.0.0.0', port=5000, threaded=True)

@@ -19,7 +19,7 @@ def simple_analyze(csv_file):
         print(f"❌ File not found: {csv_file}")
         return
     
-    print(f"🔍 Analyzing: {csv_file}")
+    print(f"Analyzing: {csv_file}")
     print("=" * 60)
     
     # Read CSV data
@@ -36,7 +36,7 @@ def simple_analyze(csv_file):
         print("❌ No data found in CSV file")
         return
     
-    print(f"📊 Total data points: {len(data)}")
+    print(f"Total data points: {len(data)}")
     
     # Convert numeric fields
     numeric_fields = ['cpu_percent', 'memory_percent', 'health_latency', 
@@ -73,7 +73,7 @@ def simple_analyze(csv_file):
               f"Peak: {max(connections):.0f}")
     
     # Endpoint Performance Analysis
-    print("\n🎯 Endpoint Performance:")
+    print("\nEndpoint Performance:")
     print("-" * 30)
     
     endpoints = {
@@ -106,7 +106,7 @@ def simple_analyze(csv_file):
             print(f"  Status: {status}")
     
     # Success Rate Analysis
-    print("\n✅ Success Rate Analysis:")
+    print("\nSuccess Rate Analysis:")
     print("-" * 30)
     
     status_fields = {
@@ -125,7 +125,7 @@ def simple_analyze(csv_file):
                 print(f"{name}: {success_rate:.1f}% ({successful_requests}/{total_requests})")
     
     # Attack Impact Timeline
-    print("\n⚔️ Attack Impact Analysis:")
+    print("\nAttack Impact Analysis:")
     print("-" * 30)
     
     # Detect attack periods (high CPU or high latency)
@@ -165,7 +165,7 @@ def simple_analyze(csv_file):
         print("🐌 High latency on vulnerable endpoint - attack was effective")
     
     if any(row['v2_latency'] > 1.0 for row in data):
-        print("⚠️ Protected endpoint showing stress - consider stronger rate limiting")
+        print("Protected endpoint showing stress - consider stronger rate limiting")
     
     connection_peaks = [c for c in connections if c > 500] if connections else []
     if connection_peaks:

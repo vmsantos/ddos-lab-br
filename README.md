@@ -2,7 +2,7 @@
 
 A comprehensive educational platform for learning about DDoS attacks, defense mechanisms, and system resilience.
 
-## 🚀 **Quick Start**
+## **Quick Start**
 
 ### **Automated Setup:**
 ```bash
@@ -24,7 +24,7 @@ python3 monitor.py
 ./stop_attack.sh
 ```
 
-## 🎯 **Available Endpoints**
+## **Available Endpoints**
 - **`/api/v1/data`** - Vulnerable endpoint (no protection)
 - **`/api/v2/data`** - Protected endpoint (rate limited: 60 req/min)
 - **`/health`** - Health check endpoint
@@ -88,7 +88,7 @@ python3 attacker/async_attacker.py --url http://localhost/api/v1/data --threads 
 # protected = v2 = API protegida (via Nginx com rate limiting)
 ```
 
-## 📊 **Monitoring & Analysis**
+## **Monitoring & Analysis**
 
 ### **Real-time Monitoring:**
 - System resources (CPU, Memory)
@@ -102,7 +102,7 @@ python3 attacker/async_attacker.py --url http://localhost/api/v1/data --threads 
 - Success rate comparisons
 - System performance trends
 
-## 🛡️ **Protection Mechanisms**
+## **Protection Mechanisms**
 
 ### **Nginx Level:**
 - Connection limits (10 per IP, 1000 per server)
@@ -153,7 +153,7 @@ ddos-sim4/
 2. Implement ML-based attack detection
 3. Create comprehensive monitoring dashboards
 
-## 📈 **Performance Metrics**
+## **Performance Metrics**
 
 The system tracks comprehensive metrics including:
 - **Request throughput** (requests per second)
@@ -163,14 +163,14 @@ The system tracks comprehensive metrics including:
 - **Network connection counts**
 - **Attack effectiveness measures**
 
-## ⚠️ **Important Notes**
+## **Important Notes**
 
 - **Educational Use Only**: This tool is designed for learning and testing
 - **Controlled Environment**: Use only in isolated/containerized environments
 - **Resource Management**: Monitor system resources during attacks
 - **Cleanup**: Always run `./stop_attack.sh` to clean up containers
 
-## 🔍 **Troubleshooting**
+## **Troubleshooting**
 
 ### **Common Issues:**
 1. **Services not starting**: Check Docker daemon and port availability
