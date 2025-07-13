@@ -60,20 +60,32 @@ pip3 install --break-system-packages -r analysis_requirements.txt
 
 ### **High-Performance Attacks:**
 ```bash
-# Async attacker for higher concurrency
-python3 attacker/async_attacker.py --url http://localhost/api/v1/data --concurrency 2000 --duration 300
+# Ataque assíncrono simplificado via Docker
+./start_attack.sh vulnerable 300 500 5 async
+
+# Ataque assíncrono direto (para testes avançados)
+python3 attacker/async_attacker.py --url http://localhost/api/v1/data --threads 2000 --duration 300
 ```
 
 ### **Attack Scenarios:**
 ```bash
-# Scenario 1: Light attack on vulnerable endpoint
-./start_attack.sh /api/v1/data 60 100 2
+# Ataques simplificados - escolha o alvo:
 
-# Scenario 2: Heavy attack on protected endpoint  
-./start_attack.sh /api/v2/data 120 200 5
+# Scenario 1: Ataque leve na API vulnerável (60s, 100 threads, 2 containers)
+./start_attack.sh vulnerable 60 100 2
 
-# Scenario 3: Multi-endpoint stress test
-./start_attack.sh /status 180 150 3
+# Scenario 2: Ataque pesado na API protegida (120s, 200 threads, 5 containers)
+./start_attack.sh protected 120 200 5
+
+# Scenario 3: Ataque assíncrono de alta performance na API vulnerável
+./start_attack.sh v1 180 500 3 async
+
+# Scenario 4: Ataque assíncrono na API protegida
+./start_attack.sh v2 120 300 4 async
+
+# Atalhos disponíveis:
+# vulnerable = v1 = API vulnerável (direto na aplicação Flask)
+# protected = v2 = API protegida (via Nginx com rate limiting)
 ```
 
 ## 📊 **Monitoring & Analysis**

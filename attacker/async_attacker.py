@@ -104,12 +104,29 @@ class AsyncDDosAttacker:
         logger.info(f"  Status codes: {json.dumps(self.stats['status_codes'], indent=2)}")
 
 if __name__ == "__main__":
+    # Read parameters from environment variables or use defaults
+    target_host = os.getenv('TARGET_HOST', 'nginx')
+    target_port = os.getenv('TARGET_PORT', '80')
+    target_endpoint = os.getenv('TARGET_ENDPOINT', '/api/v1/data')
+    duration = int(os.getenv('ATTACK_DURATION', '120'))
+    concurrency = int(os.getenv('THREADS', '1000'))  # Use THREADS env var for consistency
+    
+    # Parse command-line arguments (override environment variables)
     parser = argparse.ArgumentParser(description='Async DDoS Attacker')
-    parser.add_argument('--url', required=True, help='Target URL')
-    parser.add_argument('--concurrency', type=int, default=1000, help='Concurrent requests')
-    parser.add_argument('--duration', type=int, default=120, help='Attack duration in seconds')
+    parser.add_argument('--host', default=target_host)
+    parser.add_argument('--port', default=target_port)
+    parser.add_argument('--endpoint', default=target_endpoint)
+    parser.add_argument('--duration', type=int, default=duration)
+    parser.add_argument('--threads', type=int, default=concurrency, help='Concurrency level')
+    parser.add_argument('--url', help='Full target URL (overrides host/port/endpoint)')
     
     args = parser.parse_args()
     
-    attacker = AsyncDDosAttacker(args.url, args.concurrency, args.duration)
+    # Build target URL
+    if args.url:
+        target_url = args.url
+    else:
+        target_url = f"http://{args.host}:{args.port}{args.endpoint}"
+    
+    attacker = AsyncDDosAttacker(target_url, args.threads, args.duration)
     asyncio.run(attacker.run_attack())
