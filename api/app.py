@@ -1,9 +1,11 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 import time
 import hashlib
 import logging
-from collections import deque
+from collections import deque, defaultdict
 import threading
+import psutil
+import json
 
 app = Flask(__name__)
 
@@ -22,6 +24,29 @@ protected_request_timestamps = deque()
 MAX_REQUESTS = 100  # requests per second
 WINDOW_SECONDS = 1
 lock = threading.Lock()
+
+# Enhanced metrics tracking
+request_metrics = {
+    'total_requests': 0,
+    'successful_requests': 0,
+    'failed_requests': 0,
+    'endpoint_stats': defaultdict(lambda: {'count': 0, 'avg_latency': 0.0})
+}
+metrics_lock = threading.Lock()
+
+def track_request(endpoint, latency, success=True):
+    """Track request metrics for monitoring"""
+    with metrics_lock:
+        request_metrics['total_requests'] += 1
+        if success:
+            request_metrics['successful_requests'] += 1
+        else:
+            request_metrics['failed_requests'] += 1
+        
+        stats = request_metrics['endpoint_stats'][endpoint]
+        # Simple moving average
+        stats['avg_latency'] = (stats['avg_latency'] * stats['count'] + latency) / (stats['count'] + 1)
+        stats['count'] += 1
 
 @app.route('/')
 def home():
@@ -55,6 +80,7 @@ def vulnerable():
     for _ in range(50):
         hashlib.sha256(b"light_compute").hexdigest()
     latency = time.time() - start_time
+    track_request('/api/v1/data', latency)
     return jsonify({
         "status": "success",
         "processing_time": latency
@@ -80,10 +106,24 @@ def protected():
     
     # Normal processing with simulated work
     time.sleep(0.05)
+    track_request('/api/v2/data', 0.05)
     return jsonify({
         "status": "success",
         "message": "Protected endpoint"
     }), 200
+
+@app.route('/metrics')
+def metrics():
+    """Enhanced metrics endpoint for monitoring"""
+    with metrics_lock:
+        system_metrics = {
+            'cpu_percent': psutil.cpu_percent(),
+            'memory_percent': psutil.virtual_memory().percent,
+            'uptime_seconds': time.time() - app_start_time,
+            'request_metrics': dict(request_metrics),
+            'protected_queue_size': len(protected_request_timestamps)
+        }
+    return jsonify(system_metrics)
 
 if __name__ == '__main__':
     logger.info("🚀 Starting Flask application on port 5000")
