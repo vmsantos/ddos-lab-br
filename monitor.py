@@ -35,8 +35,8 @@ def main():
     endpoints = [
         "/health",
         "/status",
-        "/api/v1/data",
-        "/api/v2/data"
+        # "/api/v1/data",
+        # "/api/v2/data"
     ]
     
     try:
@@ -58,8 +58,8 @@ def main():
                 f"MEM: {mem:.1f}% | "
                 f"Health: {results[0][0]} ({results[0][1]:.3f}s) | "
                 f"Status: {results[1][0]} ({results[1][1]:.3f}s) | "
-                f"V1: {results[2][0]} ({results[2][1]:.3f}s) | "
-                f"V2: {results[3][0]} ({results[3][1]:.3f}s)"
+                # f"V1: {results[2][0]} ({results[2][1]:.3f}s) | "
+                # f"V2: {results[3][0]} ({results[3][1]:.3f}s)"
             )
             
             time.sleep(INTERVAL)

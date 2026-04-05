@@ -56,9 +56,9 @@ class PrometheusMonitor:
         """Coletar métricas dos endpoints"""
         endpoints = [
             '/health',
-            '/api/v1/data', 
-            '/api/v2/data',
-            '/metrics'
+            # '/api/v1/data', 
+            # '/api/v2/data',
+            # '/metrics'
         ]
         
         for endpoint in endpoints:

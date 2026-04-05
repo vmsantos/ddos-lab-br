@@ -1,6 +1,6 @@
-# 🎯 Guia Completo de Demonstração - Simulador DDoS
+# Guia Completo de Demonstração - Simulador DDoS
 
-## 📋 **Pré-requisitos**
+## **Pré-requisitos**
 - Docker e Docker Compose instalados
 - Python 3.8+ (para scripts locais)
 - Pelo menos 4GB RAM livre
@@ -8,7 +8,7 @@
 
 ---
 
-## 🚀 **FASE 1: Configuração Inicial**
+##  **FASE 1: Configuração Inicial**
 
 ### 1.1 Preparar o Ambiente
 ```bash
@@ -44,7 +44,7 @@ curl http://localhost:80/api/v2/data  # Protegido
 
 ---
 
-## ⚔️ **FASE 2: Demonstração de Ataques**
+## **FASE 2: Demonstração de Ataques**
 
 ### 2.1 Ataque Básico (GET Flood)
 ```bash
@@ -84,7 +84,7 @@ docker compose logs -f attacker
 
 ---
 
-## 📊 **FASE 3: Monitoramento Avançado**
+## **FASE 3: Monitoramento Avançado**
 
 ### 3.1 Monitor Prometheus (Tempo Real)
 ```bash
@@ -118,7 +118,7 @@ python3 prometheus_monitor.py --export --output demo_metrics.txt
 
 ---
 
-## 🛡️ **FASE 4: Demonstração de Mitigações**
+## **FASE 4: Demonstração de Mitigações**
 
 ### 4.1 Comparação de Proteções
 ```bash
@@ -155,7 +155,7 @@ python3 prometheus_monitor.py --export --output post_attack.txt
 
 ---
 
-## 📈 **FASE 5: Resultados e Métricas**
+## **FASE 5: Resultados e Métricas**
 
 ### 5.1 Métricas do Sistema
 - **CPU Usage**: Varia entre 20-80% durante ataques
@@ -170,16 +170,16 @@ python3 prometheus_monitor.py --export --output post_attack.txt
 - **WAF Rules**: Bloqueia user agents suspeitos
 
 ### 5.3 Comparação de Ataques
-| Padrão    | RPS Médio | Taxa Sucesso | Impacto CPU | Efetivo Contra |
-|-----------|-----------|--------------|-------------|----------------|
-| Flood     | 300-500   | 95%→30%      | Alto        | Rate limiting  |
-| Slowloris | 20-50     | 70%→10%      | Médio       | Timeouts       |
-| POST      | 100-200   | 90%→20%      | Alto        | Rate + Size    |
-| Mixed     | 200-400   | 85%→25%      | Muito Alto  | Múltiplas      |
+| Padrão     | RPS Médio | Taxa Sucesso | Impacto CPU | Mitigações    |
+| ---------- | --------- | ------------ | ----------- | ------------- |
+| GET Flood  | 300-500   | 95%→30%      | Alto        | Rate limiting |
+| Slowloris  | 20-50     | 70%→10%      | Médio       | Timeouts      |
+| POST Flood | 100-200   | 90%→20%      | Alto        | Rate + Size   |
+| Mixed      | 200-400   | 85%→25%      | Muito Alto  | Múltiplas     |
 
 ---
 
-## 🧹 **FASE 6: Limpeza**
+## **FASE 6: Limpeza**
 
 ### 6.1 Parar Todos os Serviços
 ```bash
@@ -205,7 +205,7 @@ cat demo_metrics.txt | grep "ddos_endpoint_response_time"
 
 ---
 
-## 🎥 **Roteiro de Demonstração (10 minutos)**
+## **Roteiro de Demonstração (10 minutos)**
 
 ### Minutos 1-2: Setup
 - `./setup_and_test.sh`
@@ -233,7 +233,7 @@ cat demo_metrics.txt | grep "ddos_endpoint_response_time"
 
 ---
 
-## 🔧 **Troubleshooting Comum**
+## **Troubleshooting Comum**
 
 ### Portas em Uso
 ```bash
@@ -269,7 +269,7 @@ pip3 install -r analysis_requirements.txt
 
 ---
 
-## 📊 **Entendendo as Métricas**
+## **Entendendo as Métricas**
 
 ### Monitor Básico (monitor.py)
 - **RPS**: Requisições por segundo
@@ -289,4 +289,4 @@ pip3 install -r analysis_requirements.txt
 
 ---
 
-Este guia permite demonstrar completamente as capacidades do simulador, desde ataques básicos até análises avançadas com métricas Prometheus! 🚀
+Este guia permite demonstrar completamente as capacidades do simulador, desde ataques básicos até análises avançadas com métricas Prometheus!

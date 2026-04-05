@@ -1,1 +1,19 @@
 attack_monitor.log
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+analysis_env/
+
+# Generated logs and metrics
+monitoring_logs/*.csv
+analysis_metrics_*.png
+
+# Accidental local package/version marker files
+=*

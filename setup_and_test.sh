@@ -72,7 +72,8 @@ echo ""
 # Install monitoring dependencies if needed
 if ! python3 -c "import psutil" 2>/dev/null; then
     echo "📦 Installing monitoring dependencies..."
-    pip3 install psutil requests
+    # pip3 install psutil requests
+    sudo apt install -y python3-psutil python3-requests
 fi
 
 # Start monitoring in background

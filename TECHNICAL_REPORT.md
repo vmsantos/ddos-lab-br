@@ -138,9 +138,9 @@ if ($http_user_agent ~* "(nikto|sqlmap|nessus)") {
 ### Análise por Tipo de Ataque
 | Tipo      | RPS Médio | Bloqueios | Efetividade Proteção |
 |-----------|-----------|-----------|---------------------|
-| Flood     | 380       | 70%       | ⭐⭐⭐⭐⭐           |
+| GET Flood | 380       | 70%       | ⭐⭐⭐⭐⭐           |
 | Slowloris | 45        | 85%       | ⭐⭐⭐⭐⭐           |
-| POST      | 220       | 75%       | ⭐⭐⭐⭐            |
+| POST Flood | 220       | 75%       | ⭐⭐⭐⭐            |
 | Mixed     | 310       | 65%       | ⭐⭐⭐              |
 
 ---
@@ -175,8 +175,8 @@ if ($http_user_agent ~* "(nikto|sqlmap|nessus)") {
 ### 1. **Interface Simplificada**
 ```bash
 # Sintaxe intuitiva
-./start_attack.sh vulnerable 60 100 5 sync
-./start_attack.sh protected 90 50 3 pattern slowloris
+./start_attack.sh vulnerable|v1 60 100 5 sync
+./start_attack.sh protected|v2 90 50 3 pattern slowloris
 ```
 
 ### 2. **Múltiplos Atacantes**
@@ -219,6 +219,7 @@ if ($http_user_agent ~* "(nikto|sqlmap|nessus)") {
 ```
 
 **Cloudflare DDoS Protection:**
+
 - **Layer 7**: Análise de conteúdo HTTP
 - **Rate Limiting**: Granular por usuário/região
 - **Captcha**: Desafio humano vs bot
@@ -226,6 +227,7 @@ if ($http_user_agent ~* "(nikto|sqlmap|nessus)") {
 - **Capacidade**: 100+ Tbps de proteção
 
 **Akamai Prolexic:**
+
 - **Scrubbing Centers**: Limpeza de tráfego global
 - **Anycast**: Distribuição geográfica automática
 - **ML Detection**: Aprendizado de padrões de ataque
@@ -234,6 +236,7 @@ if ($http_user_agent ~* "(nikto|sqlmap|nessus)") {
 #### **2. Proteções Cloud (AWS/Azure/GCP)**
 
 **AWS Shield + WAF:**
+
 ```yaml
 # Configuração AWS WAF exemplo
 Rules:
@@ -246,6 +249,7 @@ Rules:
 ```
 
 **CloudWatch + Auto Scaling:**
+
 - **Métricas**: CPU, conexões, latência
 - **Alertas**: Thresholds automáticos
 - **Scaling**: Horizontal automático sob ataque
@@ -254,12 +258,14 @@ Rules:
 #### **3. Proteções Enterprise**
 
 **F5 BIG-IP + ASM:**
+
 - **DDoS Protection**: Hardware dedicado (10-100 Gbps)
 - **Behavioral Analysis**: Baseline de tráfego normal
 - **Application Security**: Proteção camada 7
 - **Integration**: SIEM, SOC, NOC
 
 **Radware DefensePro:**
+
 - **Real-time Detection**: <1 segundo
 - **Behavioral Algorithms**: 200+ assinaturas
 - **Hybrid Protection**: Cloud + On-premise
@@ -282,8 +288,8 @@ Rules:
 
 | Aspecto              | Simulado (Nosso)     | DDoS Real            |
 |---------------------|---------------------|---------------------|
-| **Volume**          | 500 RPS             | 10M+ RPS           |
-| **Distribuição**    | 1 máquina           | 100k+ IPs         |
+| **Volume**          | 500 RPS por container | 10M+ RPS           |
+| **Distribuição**    | 2 a 10 containers | 100k+ IPs         |
 | **Duração**         | Minutos             | Horas/Dias         |
 | **Sofisticação**    | 4 padrões           | Dezenas de vetores |
 | **Evasão**          | Básica              | Anti-detection     |
@@ -293,8 +299,8 @@ Rules:
 | Proteção           | Simulado            | Produção Real       |
 |-------------------|--------------------|--------------------|
 | **Rate Limiting**  | 5-100 req/s       | Dinâmico ML-based  |
-| **Capacidade**     | 1-2 Gbps          | 10+ Tbps           |
-| **Detecção**       | Manual            | Automática <1s     |
+| **Capacidade**     | 100 Mbps a 1 Gbps | 10+ Tbps           |
+| **Detecção**       | Manual*           | Automática <1s     |
 | **Mitigação**      | Nginx rules       | Multi-layer stack  |
 | **Custo**          | $0                | $1k-100k/mês       |
 
@@ -333,7 +339,7 @@ Rules:
 - ✅ **Interface 100% em português** brasileiro
 
 ### **Usabilidade**
-- ✅ **Setup em <5 minutos** (docker compose up)
+- ✅ **Setup em < 5 minutos** (docker compose up)
 - ✅ **Comandos intuitivos** (start_attack.sh)
 - ✅ **Documentação completa** (README + DEMO_GUIDE)
 - ✅ **Troubleshooting** incluído
