@@ -1,0 +1,77 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "options": {},
+      "targets": [{"expr": "ddos_cpu_percent", "legendFormat": "CPU %"}],
+      "title": "CPU %",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0},
+      "id": 2,
+      "options": {},
+      "targets": [{"expr": "ddos_memory_percent", "legendFormat": "Memory %"}],
+      "title": "Memory %",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 6, "w": 12, "x": 0, "y": 6},
+      "id": 3,
+      "options": {},
+      "targets": [{"expr": "ddos_endpoint_response_time{endpoint=\"/health\"}", "legendFormat": "health response ms"}],
+      "title": "Endpoint /health Response Time (ms)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 12},
+      "id": 4,
+      "options": {},
+      "targets": [
+        {"expr": "ddos_attack_requests_total", "legendFormat": "attack requests"},
+        {"expr": "ddos_attack_errors_total", "legendFormat": "attack errors"}
+      ],
+      "title": "Attack Requests / Errors",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 12},
+      "id": 5,
+      "options": {},
+      "targets": [
+        {"expr": "ddos_network_bytes_total{direction=\"sent\"}", "legendFormat": "bytes sent"},
+        {"expr": "ddos_network_bytes_total{direction=\"received\"}", "legendFormat": "bytes received"}
+      ],
+      "title": "Network Bytes Total",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 30,
+  "style": "dark",
+  "tags": ["ddos", "monitoring"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "DDoS Lab - Overview",
+  "uid": "ddos-lab-overview",
+  "version": 1
+}
