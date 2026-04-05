@@ -14,3 +14,21 @@ Queries used (Prometheus):
 - `ddos_attack_requests_total`
 - `ddos_attack_errors_total`
 - `ddos_network_bytes_total{direction="sent"}`
+
+Provisioning (automatic import)
+1. Mount directories into the Grafana container so provisioning can load the datasource and dashboards:
+
+```yaml
+services:
+	grafana:
+		image: grafana/grafana:latest
+		volumes:
+			- ./grafana/provisioning:/etc/grafana/provisioning
+			- ./grafana/dashboards:/var/lib/grafana/dashboards
+		environment:
+			- GF_SECURITY_ADMIN_PASSWORD=admin
+		ports:
+			- 3000:3000
+```
+
+2. Start Grafana and it will provision the Prometheus datasource and import the `DDoS Lab - Overview` dashboard automatically.

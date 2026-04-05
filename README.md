@@ -1,5 +1,7 @@
 # DDoS Simulation Project - Enhanced Edition
 
+Laboratório educacional para simular ataques DDoS, avaliar proteções e coletar métricas com Prometheus/Grafana.
+
 A comprehensive educational platform for learning about DDoS attacks, defense mechanisms, and system resilience.
 
 ## **Quick Start**
