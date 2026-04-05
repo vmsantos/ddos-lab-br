@@ -25,17 +25,47 @@ jobs:
           cat CHANGELOG.md || true
           echo "EOF" >> $GITHUB_OUTPUT
 
-      - name: Create GitHub Release
+      - name: Create GitHub Release (via API)
         id: create_release
-        uses: actions/create-release@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ env.TAG }}
-          release_name: ${{ env.TAG }}
-          body: ${{ steps.changelog.outputs.body }}
-          draft: false
-          prerelease: false
+          TAG: ${{ env.TAG }}
+        run: |
+          python3 - <<'PY'
+import os, json, sys, urllib.request
+TAG=os.environ['TAG']
+token=os.environ.get('GITHUB_TOKEN')
+if not token:
+    print('ERROR: GITHUB_TOKEN missing')
+    sys.exit(1)
+body=open('CHANGELOG.md').read() if os.path.exists('CHANGELOG.md') else ''
+payload=json.dumps({
+    'tag_name': TAG,
+    'name': TAG,
+    'body': body,
+    'draft': False,
+    'prerelease': False
+}).encode('utf-8')
+req=urllib.request.Request(
+    f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/releases",
+    data=payload,
+    headers={
+        'Authorization': f'Bearer {token}',
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+    }
+)
+try:
+    with urllib.request.urlopen(req) as r:
+        resp=r.read().decode('utf-8')
+        j=json.loads(resp)
+        out=open(os.environ.get('GITHUB_OUTPUT'), 'a')
+        out.write(f"upload_url={j.get('upload_url','')}\n")
+        print('Release created:', j.get('html_url'))
+except Exception as e:
+    print('Release API error:', e)
+    sys.exit(1)
+PY
 
       - name: Create ZIP archive for release
         run: |
